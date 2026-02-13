@@ -1,0 +1,179 @@
+Customer Support Ticket Routing Agent Challenge: Project Requirement Document
+
+Problem Statement
+Enterprise customer support teams handle thousands of tickets daily. Efficiently routing tickets to the right department, assessing priority, and generating initial responses can significantly improve response times and customer satisfaction.
+In this project, your task is to build an AI agent that acts as a first-line support assistant. Given a customer support ticket, the agent should analyze, classify, and route the ticket while generating helpful initial responses.
+Your goal is to: - Build a multi-tool AI agent for ticket processing - Implement classification, entity extraction, and response generation - Demonstrate understanding of agent orchestration and tool use
+Dataset Information
+Dataset Specifications
+File: dataset/customer_support_tickets.csv
+Total Records: 29,807 customer support tickets
+Format: CSV
+Dataset Description
+The dataset contains customer support tickets with: - Ticket text/description - Product/service categories - Priority levels - Resolution status - Customer sentiment
+Column Descriptions
+Column
+Description
+Ticket ID
+Unique ticket identifier
+Customer Name
+Name of the customer
+Customer Email
+Customer email address
+Customer Age
+Age of the customer
+Customer Gender
+Gender of the customer
+Product Purchased
+Product associated with the ticket
+Date of Purchase
+Purchase date
+Ticket Type
+Type of issue (Technical issue, Billing inquiry, etc.)
+Ticket Subject
+Brief subject line
+Ticket Description
+Full ticket description
+Ticket Status
+Current status (Open, Pending, Closed)
+Resolution
+Resolution provided
+Ticket Priority
+Priority level (Low, Medium, High, Critical)
+Ticket Channel
+Channel used (Email, Chat, Phone, Social Media)
+First Response Time
+Time to first response (hours)
+Time to Resolution
+Total resolution time (hours)
+Customer Satisfaction Rating
+Rating from 1-5
+
+Sample Ticket
+Ticket ID: 1
+Customer Name: Marisa Obrien
+Product Purchased: GoPro Hero
+Ticket Type: Technical issue
+Ticket Subject: Product setup
+Ticket Description: I'm having an issue with the {product_purchased}. Please assist.
+Ticket Priority: Medium
+Tasks to Complete
+1. Tool Implementation
+Build the following tools for your agent:
+Tool
+Description
+classify_department
+Routes ticket to appropriate department (Technical, Billing, Sales, General)
+assess_priority
+Determines urgency (Low, Medium, High, Critical)
+extract_entities
+Extracts key info (product names, error codes, account IDs, dates)
+analyze_sentiment
+Detects customer sentiment (Frustrated, Neutral, Satisfied)
+search_faq
+Searches a mock knowledge base for relevant solutions
+generate_response
+Creates a draft response for the customer
+log_decision
+Logs classification reasoning for audit
+
+2. Agent Implementation
+Build an agent that processes each ticket through: 1. Analysis: Understand the ticket content 2. Classification: Route to department + assign priority 3. Extraction: Pull out key entities 4. Response: Generate appropriate reply or escalation
+3. Decision Logic
+Your agent should implement intelligent routing logic:
+Scenario
+Expected Behavior
+Payment issues
+Route to Billing, check for error codes
+Technical errors
+Route to Technical, extract error codes
+Pricing questions
+Route to Sales
+Angry customer + critical issue
+High priority + escalation flag
+Multiple issues in one ticket
+Primary classification + secondary flag
+
+Supported Capabilities
+Your agent must handle these ticket types:
+Ticket Type
+Example
+Expected Actions
+Payment Failure
+“My payment failed 3 times, error PAY-403”
+Billing, High Priority, Extract error code
+Technical Bug
+“App crashes when I click export button”
+Technical, Medium Priority, Extract feature
+Feature Request
+“Can you add dark mode?”
+Product, Low Priority
+Pricing Inquiry
+“What’s the cost for 500 users?”
+Sales, Medium Priority
+Account Access
+“I’m locked out of my account”
+Technical, High Priority
+Cancellation
+“I want to cancel my subscription”
+Billing, Medium Priority
+
+Sample Test Tickets
+Your agent will be evaluated on tickets like:
+Critical Billing Issue: > “My payment failed 3 times and now my account is locked! This is urgent! Error: PAY-403”
+Sales Inquiry: > “Can you tell me about enterprise pricing for 500+ users? We’re comparing options.”
+Technical Bug: > “The export feature in v2.3.1 crashes when processing files larger than 100MB”
+Multi-Issue Ticket: > “I want to cancel my subscription but also need a refund for last month’s charge that was duplicated”
+Frustrated Customer: > “This is the THIRD time I’m contacting you about this issue!! Nobody seems to care!!”
+Deliverables
+GitHub repository containing: - agent/support_agent.py - Main agent implementation - tools/ - Individual tool implementations - README.md - Setup instructions and approach - requirements.txt - Dependencies
+
+Time Limit
+Suggested time to complete: Maximum 2 hours
+Focus on building a functional multi-tool agent. Not all tools need to be perfect.
+Evaluation Criteria
+Criteria
+Weightage
+Classification Accuracy (department, priority)
+30%
+Agent Architecture (tool orchestration)
+25%
+Entity Extraction Quality
+15%
+Response Generation Quality
+15%
+Code Quality and Modularity
+10%
+(Bonus) Edge Case Handling
+5%
+
+
+
+Technical Requirements
+NOT Allowed
+Pre-built classification APIs
+Copy-pasting entire agent implementations
+Required Output Format
+Each processed ticket should output:
+{
+  "ticket_id": "TICKET-12345",
+  "department": "Billing",
+  "priority": "High",
+  "sentiment": "Frustrated",
+  "entities": {
+    "error_code": "PAY-403",
+    "product": "Subscription",
+    "issue_type": "Payment Failure"
+  },
+  "suggested_response": "Dear Customer, I apologize for the payment difficulties...",
+  "escalation_required": false,
+  "reasoning": "Payment-related issue with error code, customer mentions urgency"
+}
+Notes
+Multi-tool orchestration is key - The agent should intelligently decide which tools to use
+Reasoning is important - Log why decisions were made
+Bonus points for:
+Handling multi-issue tickets
+Detecting escalation needs (VIP customer + critical issue)
+Generating personalized responses
+Handling edge cases (spam, irrelevant tickets)
